@@ -19,7 +19,7 @@ GROUP BY nazwa, plec
 ORDER BY k.nazwa, k.plec;
 
 
--- zad12 b) PIVOT (PostgreSQL nie ma tabel przestawnych - tylko crosstab z rozszerzenia tablefunc)
+-- zad12 b) PIVOT
 -- ILE i SUMA liczone funkcjami okna w zrodle - PIVOT grupuje niejawnie po kolumnach
 -- nieuzytych w agregacie (nazwa, plec, ile, suma), a te sa stale w ramach (banda, plec)
 SELECT DECODE(ROW_NUMBER() OVER (PARTITION BY nazwa ORDER BY plec), 1, nazwa, ' ') AS "NAZWA BANDY",

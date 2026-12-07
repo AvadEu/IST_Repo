@@ -1,5 +1,4 @@
 -- zad5 remis na 2. miejscu (DAMA i MAN po 51) rozstrzyga alfabetycznie pseudonim;
--- RANK / DENSE_RANK zamiast ROW_NUMBER zwrocilyby obu remisujacych
 SELECT b.nr_bandy AS "NR_BANDY", b.nazwa AS "NAZWA", z.pseudo AS "PSEUDO", z.zjada AS "ZJADA"
 FROM Bandy b
          LEFT JOIN (SELECT nr_bandy,

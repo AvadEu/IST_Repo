@@ -1,4 +1,4 @@
--- zad9 NOT EXISTS zamiast NOT IN (szef TYGRYSA = NULL wyzerowalby NOT IN)
+-- zad9
 SELECT k.pseudo AS "Do przeczolgania", b.nazwa AS "Nazwa bandy"
 FROM Kocury k
          JOIN Bandy b ON k.nr_bandy = b.nr_bandy
@@ -9,22 +9,16 @@ WHERE NOT EXISTS (SELECT 1 FROM Kocury p WHERE p.szef = k.pseudo)
 ORDER BY 2, 1;
 
 
--- zad10 >= ALL / <= ALL zamiast MAX(AVG(...)) - PostgreSQL nie zagniezdza funkcji grupowych
-SELECT funkcja                                                                  AS "Funkcja",
-       ROUND(AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0)))      AS "Srednio najw. i najm. myszy"
-FROM Kocury
-WHERE funkcja <> 'SZEFUNIO'
-GROUP BY funkcja
-HAVING AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0)) >= ALL
-       (SELECT AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0))
-        FROM Kocury
-        WHERE funkcja <> 'SZEFUNIO'
-        GROUP BY funkcja)
-    OR AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0)) <= ALL
-       (SELECT AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0))
-        FROM Kocury
-        WHERE funkcja <> 'SZEFUNIO'
-        GROUP BY funkcja)
+-- zad10
+SELECT funkcja AS "Funkcja", ROUND(sr) AS "Srednio najw. i najm. myszy"
+FROM (SELECT funkcja,
+             AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0))               AS sr,
+             MAX(AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0))) OVER () AS mx,
+             MIN(AVG(COALESCE(przydzial_myszy, 0) + COALESCE(myszy_extra, 0))) OVER () AS mn
+      FROM Kocury
+      WHERE funkcja <> 'SZEFUNIO'
+      GROUP BY funkcja) t
+WHERE sr IN (mx, mn)
 ORDER BY 2;
 
 

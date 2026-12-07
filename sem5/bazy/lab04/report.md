@@ -65,8 +65,8 @@
 - `NUMERIC / 3` daje ułamek (np. 23,33 dla MILUSI) – w T-SQL dzielenie liczb całkowitych obcięłoby wynik do 23.
 
 ### **Zad. 10 – skrajne średnie funkcji**
-- `HAVING AVG(...) >= ALL (...) OR AVG(...) <= ALL (...)` – bez operatorów zbiorowych; PostgreSQL nie pozwala na `MAX(AVG(...))`.
-- `COALESCE` w środku `AVG` – NULL w wyniku podzapytania wyłączyłby `>= ALL`.
+- PostgreSQL nie pozwala na `MAX(AVG(...))` jako zwykły agregat, ale funkcja okna liczona po `GROUP BY` może objąć wynik `AVG`: `MAX(AVG(...)) OVER ()` / `MIN(AVG(...)) OVER ()` dopisują do każdej funkcji skrajne średnie, a `WHERE sr IN (mx, mn)` piętro wyżej zostawia dwie funkcje (ten sam trik co w zad. 7).
+- Wersja z oknem jest krótsza od `HAVING AVG(...) >= ALL (...) OR AVG(...) <= ALL (...)` – średnie liczone raz zamiast trzech razy – i odporna na NULL (`MAX` / `MIN` pomijają NULL, a jeden NULL w liście wyłącza `>= ALL`).
 - `ROUND` bez miejsc dziesiętnych: 90,5 → 91.
 
 ### **Zad. 11 – kocury poniżej średniej bandy**
